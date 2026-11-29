@@ -28,8 +28,13 @@ from music_assistant_models.errors import (
 from music_assistant_models.player import PlayerSource
 
 from music_assistant.constants import (
+<<<<<<< provider
     CONF_ENTRY_HTTP_PROFILE_DEFAULT_3,
     CONF_ENTRY_PREFER_WAV_FOR_LIVE_SOURCES_DEFAULT_ENABLED,
+||||||| upstream-base
+    CONF_ENTRY_PREFER_WAV_FOR_LIVE_SOURCES_DEFAULT_ENABLED,
+=======
+>>>>>>> upstream-head
     EXTERNAL_PAUSE_IDLE_TIMEOUT,
     create_output_codec_config_entry,
 )
@@ -304,13 +309,44 @@ class YandexStationPlayer(Player):
         self.glagol.update_handler = self._on_glagol_update
         await self.glagol.start()
 
+<<<<<<< provider
     async def get_config_entries(self) -> list[ConfigEntry]:
         """
         Return player-specific config entries.
+||||||| upstream-base
+    @property
+    def default_playback_quality(self) -> PlaybackQuality:
+        """Return the playback quality level to use when the user picked none."""
+        # WAV for prompt queue playback
+        return PlaybackQuality.LOSSLESS_UNCOMPRESSED
 
+    async def get_config_entries(self) -> list[ConfigEntry]:
+        """
+        Return player-specific config entries.
+=======
+    @property
+    def default_playback_quality(self) -> PlaybackQuality:
+        """Return the playback quality level to use when the user picked none."""
+        # WAV for prompt queue playback
+        return PlaybackQuality.LOSSLESS_UNCOMPRESSED
+
+    @property
+    def default_live_source_quality(self) -> PlaybackQuality:
+        """Return the uncompressed level, which plays a live source with the shortest delay."""
+        return PlaybackQuality.LOSSLESS_UNCOMPRESSED
+>>>>>>> upstream-head
+
+<<<<<<< provider
         Default to WAV for prompt queue and live-source playback, with the
         forced_content_length HTTP profile required by the Station.
         """
+||||||| upstream-base
+        Default to WAV for live-source playback.
+        """
+=======
+    async def get_config_entries(self) -> list[ConfigEntry]:
+        """Return player-specific config entries."""
+>>>>>>> upstream-head
         # List players that can receive a redirected track.  We dispatch
         # the handoff via ``mass.player_queues.play_media(queue_id=...)``
         # which routes through the per-player queue and works on any
@@ -335,9 +371,14 @@ class YandexStationPlayer(Player):
             key=lambda o: (o.title or "").lower(),
         )
         return [
+<<<<<<< provider
             create_output_codec_config_entry(default_value="wav"),
             CONF_ENTRY_PREFER_WAV_FOR_LIVE_SOURCES_DEFAULT_ENABLED,
             CONF_ENTRY_HTTP_PROFILE_DEFAULT_3,
+||||||| upstream-base
+            CONF_ENTRY_PREFER_WAV_FOR_LIVE_SOURCES_DEFAULT_ENABLED,
+=======
+>>>>>>> upstream-head
             CONF_ENTRY_VOICE_CONTROL,
             ConfigEntry(
                 key=CONF_INTERCEPT_ENABLED,
