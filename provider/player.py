@@ -1371,7 +1371,7 @@ class YandexStationPlayer(Player):
             self.update_state()
             return
 
-        player_state = state.get("playerState", {})
+        player_state = state.get("playerState") or {}
         playing = state.get("playing", False)
         extra = player_state.get("extra", {})
 
