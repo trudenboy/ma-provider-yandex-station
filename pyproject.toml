@@ -47,7 +47,7 @@ filterwarnings = [
 
 [tool.codespell]
 # >>> ma-provider-tools sync (codespell skip) — DO NOT EDIT >>>
-skip = "*.js,*.svg,.github/instructions/music-assistant-standards.instructions.md,tests/providers/tidal/fixtures/**,NOTICE,docs-site/package-lock.json"
+skip = "*.js,*.svg,.github/instructions/music-assistant-standards.instructions.md,tests/providers/dr_lyd/fixtures/**,tests/providers/tidal/fixtures/**,NOTICE,docs-site/package-lock.json"
 # <<< ma-provider-tools sync (codespell skip) <<<
 
 # >>> ma-provider-tools sync (mypy) — DO NOT EDIT >>>
