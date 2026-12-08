@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Used Music Assistant's shared zeroconf IP selection helper during mDNS discovery, falling back to the provider's address selector only when only link-local addresses are advertised.
+
 ## [1.8.0] - 2026-12-08
 
 ### Changed
