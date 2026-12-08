@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import aiohttp
 
-from provider.session import YandexSession
+from music_assistant.providers.yandex_station.session import YandexSession
 
 if TYPE_CHECKING:
     from aiohttp import ClientSession

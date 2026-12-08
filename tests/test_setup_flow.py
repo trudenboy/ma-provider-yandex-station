@@ -12,8 +12,8 @@ from ya_passport_auth import Credentials, DeviceCodeSession, QrSession, SecretSt
 from ya_passport_auth.ma import BORROW_SOURCE_OWN
 
 from music_assistant.models.setup_flow import SetupFlowContext, SetupSession
-from provider import setup_flow as station_flow
-from provider.constants import (
+from music_assistant.providers.yandex_station import setup_flow as station_flow
+from music_assistant.providers.yandex_station.constants import (
     CONF_COOKIES,
     CONF_MUSIC_TOKEN,
     CONF_REFRESH_TOKEN,

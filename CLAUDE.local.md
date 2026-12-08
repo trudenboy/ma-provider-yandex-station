@@ -18,7 +18,7 @@ MA Core --play_media()--> YandexStationPlayer --audio_play/radio_play--> Glagol 
 - `setup_flow.py` — guided account selection, device-code/QR/cookie login
 - `auth.py` — wrappers over shared `ya_passport_auth.ma` login and token maintenance
 - `provider.py` — `YandexStationProvider(PlayerProvider)`: mDNS discovery, Quasar API fallback, player lifecycle
-- `player.py` — `YandexStationPlayer(Player)`: transport controls, announcements, Glagol state updates, experimental voice control and intercept handoff
+- `player.py` — `YandexStationPlayer(PlayerProtocol)`: transport controls, announcements, Glagol state updates, experimental voice control and intercept handoff
 - `alice.py` — `AliceTracker`: Alice's activity (idle, request, server-action phrase) from the reported `aliceState`
 - `voice.py` — `VoiceRecovery`: resuming MA playback an Alice request stopped or delayed
 - `glagol.py` — `YandexGlagol`: persistent WebSocket client with auto-reconnect, command send/receive, device token management
@@ -41,7 +41,7 @@ MA Core --play_media()--> YandexStationPlayer --audio_play/radio_play--> Glagol 
 2. Claim the playback generation before awaiting `resolve_stream_url()`; discard the resolved URL if a newer play_media, pause, or stop, or the Station stopping the stream, has superseded the request. With voice control on, a URL resolved while Alice handles a request is not sent; the queue is resumed once she is done
 3. Build `audio_play` when the Station advertises `audio_client`; otherwise use legacy `radio_play`
 4. Encode via `externalCommandBypass` (protobuf) → send via Glagol WS
-5. Station fetches the HTTP stream URL and plays audio; WAV is the default, with explicit saved codec preferences preserved
+5. Station fetches the HTTP stream URL and plays audio; uncompressed lossless (WAV) is the default playback and live-source quality, with fixed content-length requested via `requires_content_length` and explicit saved quality preferences preserved
 6. Publish the command result only while the same generation still owns an active external session
 7. While the stream plays the player does not advertise `PlayerFeature.PAUSE` (the Station cannot pause it), so the core stops it and resumes the queue on play
 
