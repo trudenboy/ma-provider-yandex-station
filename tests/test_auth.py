@@ -22,7 +22,7 @@ from ya_passport_auth.exceptions import (
 )
 
 # Import via the namespace set up by conftest.py (avoids relative-import issues)
-from provider.auth import (
+from music_assistant.providers.yandex_station.auth import (
     login_with_cookies,
     refresh_credentials_via_passport,
     refresh_music_token,
@@ -30,7 +30,7 @@ from provider.auth import (
 )
 
 # mock target prefix: the module as seen in sys.modules
-_MOD = "provider.auth"
+_MOD = "music_assistant.providers.yandex_station.auth"
 
 
 # -- helpers -------------------------------------------------------------------

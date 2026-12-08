@@ -16,8 +16,8 @@ from music_assistant_models.enums import ProviderType
 from music_assistant_models.errors import LoginFailed, ResourceTemporarilyUnavailable
 from ya_passport_auth.ma import BORROW_SOURCE_OWN, BorrowedCredentialSource
 
-from provider import setup
-from provider.constants import (
+from music_assistant.providers.yandex_station import setup
+from music_assistant.providers.yandex_station.constants import (
     CONF_INTERCEPT_FEATURE_ENABLED,
     CONF_MUSIC_TOKEN,
     CONF_X_TOKEN,
@@ -26,7 +26,7 @@ from provider.constants import (
 
 from .test_provider_cascade import _make_provider, _updates
 
-_MOD = "provider.provider"
+_MOD = "music_assistant.providers.yandex_station.provider"
 
 
 class _YandexMusicOwner:
@@ -101,7 +101,9 @@ class TestSetup:
         """Borrow mode passes setup() with no own tokens configured."""
         mass = mock.MagicMock()
         config = mock.MagicMock()
-        with mock.patch("provider.YandexStationProvider") as provider_cls:
+        with mock.patch(
+            "music_assistant.providers.yandex_station.YandexStationProvider"
+        ) as provider_cls:
             provider_cls.return_value.get_setup_value = mock.MagicMock(
                 side_effect=lambda key, default=None: "ym-1" if key == CONF_YM_INSTANCE else default
             )
@@ -112,7 +114,9 @@ class TestSetup:
         """Own mode with no music/x token fails setup() fast with LoginFailed."""
         mass = mock.MagicMock()
         config = mock.MagicMock()
-        with mock.patch("provider.YandexStationProvider") as provider_cls:
+        with mock.patch(
+            "music_assistant.providers.yandex_station.YandexStationProvider"
+        ) as provider_cls:
             provider_cls.return_value.get_setup_value = mock.MagicMock(
                 side_effect=lambda key, default=None: (
                     BORROW_SOURCE_OWN if key == CONF_YM_INSTANCE else default

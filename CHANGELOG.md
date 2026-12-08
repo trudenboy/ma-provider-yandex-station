@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Updated the player to the Music Assistant player protocol model, supporting protocol linking, re-attachment, and disabled-player handling.
+- Switched default streaming configuration from per-player output codec and HTTP profile entries to Music Assistant's playback quality and live-source quality settings (defaulting to uncompressed lossless / WAV) with automatic content-length negotiation.
+
+### Fixed
+
+- Kept Yandex Stations connected when firmware reports an empty player state (`playerState: null`) instead of dropping the connection with an error.
+
 ## [1.7.9] - 2026-10-28
 
 ### Fixed

@@ -7,8 +7,8 @@ import contextlib
 import importlib.util
 import sys
 import types
-from copy import deepcopy
 from dataclasses import dataclass, field
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -181,7 +181,7 @@ except ImportError:
 # music_assistant stubs (helpers, models)
 try:
     import music_assistant.helpers  # noqa: F401
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
     from music_assistant_models.enums import PlayerType
 
     _helpers = _ensure_stub("music_assistant.helpers")
@@ -201,7 +201,7 @@ except (ImportError, AttributeError):
 
 try:
     from music_assistant.models.player_provider import PlayerProvider  # noqa: F401
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
 
     class _PlayerProvider:  # type: ignore[no-redef]
         instance_id = "stub_instance"
@@ -232,9 +232,7 @@ except (ImportError, AttributeError):
                 return setup_data[key]
             return self.config.get_value(key, default)
 
-        def _update_setup_data(
-            self, key: str, value: object, immediate: bool = True
-        ) -> None:
+        def _update_setup_data(self, key: str, value: object, immediate: bool = True) -> None:
             """Mirror Provider._update_setup_data for the lightweight test harness."""
             if self.mass is not None:
                 self.mass.config.set_raw_provider_config_value(
@@ -259,6 +257,77 @@ except (ImportError, AttributeError):
         def player_id(self) -> str:
             return getattr(self, "_player_id", "")
 
+    class _PlaybackQuality(StrEnum):
+        LOSSLESS_UNCOMPRESSED = "lossless_uncompressed"
+        LOSSLESS_COMPRESSED = "lossless_compressed"
+        COMPRESSED = "compressed"
+
+    _QUALITY_CODECS = {
+        _PlaybackQuality.LOSSLESS_UNCOMPRESSED: "wav",
+        _PlaybackQuality.LOSSLESS_COMPRESSED: "flac",
+        _PlaybackQuality.COMPRESSED: "mp3",
+    }
+
+    class _PlayerProtocol:  # type: ignore[no-redef]
+        _player: Any = None
+        _config: Any = None
+
+        def __init__(
+            self, provider: Any = None, protocol_id: str = "", *_a: object, **_kw: object
+        ) -> None:
+            self._provider = provider
+            self._protocol_id = protocol_id
+            self._player = None
+            self.mass = getattr(provider, "mass", None)
+
+        @property
+        def provider(self) -> Any:
+            return self._provider
+
+        @property
+        def protocol_id(self) -> str:
+            return getattr(self, "_protocol_id", "")
+
+        @property
+        def player(self) -> Any:
+            return getattr(self, "_player", None)
+
+        @property
+        def default_playback_quality(self) -> _PlaybackQuality:
+            return _PlaybackQuality.LOSSLESS_COMPRESSED
+
+        @property
+        def default_live_source_quality(self) -> _PlaybackQuality | None:
+            return None
+
+        @property
+        def output_codec(self) -> Any:
+            from music_assistant_models.enums import ContentType  # noqa: PLC0415
+
+            conf_quality = self._config.get_value("playback_quality") if self._config else None
+            if isinstance(conf_quality, str) and conf_quality in _QUALITY_CODECS:
+                return ContentType(_QUALITY_CODECS[_PlaybackQuality(conf_quality)])
+            return ContentType(_QUALITY_CODECS[self.default_playback_quality])
+
+        def output_codec_for(self, media_type: Any, source_is_lossy: bool = False) -> Any:
+            from music_assistant_models.enums import ContentType, MediaType  # noqa: PLC0415
+
+            if media_type == MediaType.AUDIO_SOURCE:
+                choice = (
+                    self._config.get_value("live_source_playback_quality") if self._config else None
+                )
+                if isinstance(choice, str) and choice in _QUALITY_CODECS:
+                    return ContentType(_QUALITY_CODECS[_PlaybackQuality(choice)])
+                if (
+                    choice != "same_as_playback_quality"
+                    and self.default_live_source_quality is not None
+                ):
+                    return ContentType(_QUALITY_CODECS[self.default_live_source_quality])
+            return self.output_codec
+
+        async def on_detach(self) -> None:
+            pass
+
     from music_assistant_models.player import PlayerMedia as _PlayerMedia
 
     class _DeviceInfo:  # type: ignore[no-redef]
@@ -279,47 +348,18 @@ except (ImportError, AttributeError):
         "music_assistant.models.player",
         {"Player": _Player, "PlayerMedia": _PlayerMedia, "DeviceInfo": _DeviceInfo},
     )
-    _ensure_stub("music_assistant.models", {"ProviderInstanceType": object})
-    from music_assistant_models.config_entries import ConfigEntry, ConfigValueOption
-    from music_assistant_models.enums import ConfigEntryType
-
-    _output_codec_entry = ConfigEntry(
-        key="output_codec",
-        type=ConfigEntryType.STRING,
-        default_value="flac",
-        options=[ConfigValueOption(value) for value in ("flac", "mp3", "aac", "wav")],
-        advanced=True,
-        requires_reload=True,
+    _ensure_stub(
+        "music_assistant.models.player_protocol",
+        {"PlayerProtocol": _PlayerProtocol},
     )
-
-    def _create_output_codec_config_entry(
-        hidden: bool = False, default_value: str = "flac"
-    ) -> ConfigEntry:
-        entry = deepcopy(_output_codec_entry)
-        entry.hidden = hidden
-        entry.default_value = default_value
-        return entry
-
+    _ensure_stub("music_assistant.models", {"ProviderInstanceType": object})
     _ensure_stub(
         "music_assistant.constants",
         {
-            "CONF_ENTRY_HTTP_PROFILE_DEFAULT_3": ConfigEntry(
-                key="http_profile",
-                type=ConfigEntryType.STRING,
-                default_value="forced_content_length",
-                advanced=True,
-                requires_reload=True,
-            ),
-            "CONF_ENTRY_OUTPUT_CODEC": _output_codec_entry,
+            "CONF_PLAYBACK_QUALITY": "playback_quality",
+            "CONF_LIVE_SOURCE_PLAYBACK_QUALITY": "live_source_playback_quality",
             "EXTERNAL_PAUSE_IDLE_TIMEOUT": 60,
-            "CONF_ENTRY_PREFER_WAV_FOR_LIVE_SOURCES_DEFAULT_ENABLED": ConfigEntry(
-                key="prefer_wav_for_live_sources",
-                type=ConfigEntryType.BOOLEAN,
-                default_value=True,
-                advanced=True,
-                requires_reload=True,
-            ),
-            "create_output_codec_config_entry": _create_output_codec_config_entry,
+            "PlaybackQuality": _PlaybackQuality,
         },
     )
 
@@ -380,7 +420,7 @@ except (ImportError, AttributeError):
             errors: dict[str, str] | None = None,
             **_kwargs: Any,
         ) -> dict[str, Any]:
-            from music_assistant_models.enums import FlowStepType
+            from music_assistant_models.enums import FlowStepType  # noqa: PLC0415
 
             self.current_step = types.SimpleNamespace(
                 type=FlowStepType.FORM,
@@ -416,14 +456,14 @@ except (ImportError, AttributeError):
 
 try:
     from music_assistant.mass import MusicAssistant  # noqa: F401
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
     _ensure_stub("music_assistant.mass", {"MusicAssistant": object})
 
 try:
     from music_assistant.controllers.webserver.helpers.auth_middleware import (  # noqa: F401
         get_current_user,
     )
-except (ImportError, AttributeError):
+except ImportError, AttributeError:
     for _pkg in (
         "music_assistant.controllers",
         "music_assistant.controllers.webserver",
@@ -433,6 +473,58 @@ except (ImportError, AttributeError):
     _ensure_stub(
         "music_assistant.controllers.webserver.helpers.auth_middleware",
         {"get_current_user": lambda: None},
+    )
+
+try:
+    import tests.common  # noqa: F401
+except (ImportError, AttributeError):
+
+    class _MockProvider:
+        def __init__(
+            self, domain: str, instance_id: str = "test_instance", mass: Any = None
+        ) -> None:
+            self.domain = domain
+            self.instance_id = instance_id
+            self.mass = mass
+
+    class _MockTargetProtocol:
+        def __init__(self, protocol_id: str) -> None:
+            self.protocol_id = protocol_id
+            self._attr_available = True
+            self._attr_needs_setup = False
+
+    class _MockTargetPlayer:
+        def __init__(self, player_id: str, protocol: _MockTargetProtocol) -> None:
+            self.player_id = player_id
+            self._protocol = protocol
+            self.available = True
+            self.needs_setup = False
+
+        def update_state(self, **_kwargs: object) -> None:
+            self.needs_setup = self._protocol._attr_needs_setup
+            self.available = self._protocol._attr_available and not self.needs_setup
+
+    def _mock_player_mass() -> Any:
+        return types.SimpleNamespace()
+
+    def _attach_mock(
+        _provider: _MockProvider,
+        protocol_id: str,
+        *_args: object,
+        player_id: str | None = None,
+        **_kwargs: object,
+    ) -> tuple[_MockTargetPlayer, _MockTargetProtocol]:
+        proto = _MockTargetProtocol(protocol_id)
+        player = _MockTargetPlayer(player_id or protocol_id, proto)
+        return player, proto
+
+    _ensure_stub(
+        "tests.common",
+        {
+            "MockProvider": _MockProvider,
+            "attach_mock": _attach_mock,
+            "mock_player_mass": _mock_player_mass,
+        },
     )
 
 # ── End stubs ────────────────────────────────────────────────────────
@@ -456,3 +548,13 @@ if _spec and "music_assistant.providers.yandex_station" not in sys.modules:
         Exception
     ):  # provider __init__ may have MA-specific imports; best-effort
         _spec.loader.exec_module(_pkg_mod)  # type: ignore[union-attr]
+
+
+def pytest_ignore_collect(collection_path: Path) -> bool:
+    """Skip upstream server-harness lifecycle tests when running outside ma-server."""
+    if collection_path.name == "test_lifecycle.py":
+        try:
+            return importlib.util.find_spec("tests.scenarios.harness") is None
+        except ModuleNotFoundError:
+            return True
+    return False
