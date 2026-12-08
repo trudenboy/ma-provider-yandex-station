@@ -167,7 +167,7 @@ class YandexStationProvider(PlayerProvider):
             # for callers that bypass the filter and want to enrich a
             # raw device entry on demand.
             quasar_ok = True
-        except Exception:
+        except Exception:  # noqa: BLE001 - fall back to Glagol local discovery
             self.logger.warning(
                 "Failed to load speakers from Quasar (cloud auth or API issue) — "
                 "falling back to Glagol device_list",
@@ -183,7 +183,7 @@ class YandexStationProvider(PlayerProvider):
             for ls in local_list:
                 local_speakers[ls["device_id"]] = ls
             self.logger.info("Found %d local speakers via Glagol API", len(local_speakers))
-        except Exception:
+        except Exception:  # noqa: BLE001 - local speaker details are optional
             self.logger.debug("Failed to get local speakers from Glagol API")
 
         # If Quasar failed, build a synthetic speakers list from the local

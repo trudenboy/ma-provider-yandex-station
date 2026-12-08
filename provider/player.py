@@ -994,7 +994,7 @@ class YandexStationPlayer(PlayerProtocol):
                 item_id=parsed_id,
                 provider_instance_id_or_domain="yandex_music",
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - any lookup failure leaves the station playing
             _LOGGER.warning(
                 "[%s] intercept resolve failed for %r: %s",
                 self.protocol_id,
@@ -1046,7 +1046,7 @@ class YandexStationPlayer(PlayerProtocol):
                 media=track_uri,
                 option=QueueOption.REPLACE,
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - any failed handoff must unmute the station
             _LOGGER.warning(
                 "[%s] intercept handoff failed for %r: %s",
                 self.protocol_id,
@@ -1217,7 +1217,7 @@ class YandexStationPlayer(PlayerProtocol):
             return
         try:
             await self.mass.players.cmd_pause(target_id)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - target player errors vary, state is reset after
             _LOGGER.warning(
                 "[%s] intercept: cmd_pause(%s) failed: %s",
                 self.protocol_id,
