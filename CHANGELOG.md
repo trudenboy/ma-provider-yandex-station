@@ -10,6 +10,7 @@
 ### Fixed
 
 - Kept Yandex Stations connected when firmware reports an empty player state (`playerState: null`) instead of dropping the connection with an error.
+- Skipped link-local addresses (`169.254.x.x` / `fe80::`) when a Station advertises multiple IP addresses via Quasar or mDNS, preferring a reachable LAN IPv4 address so Stations no longer become unavailable with connection timeouts.
 
 ## [1.7.9] - 2026-10-28
 
