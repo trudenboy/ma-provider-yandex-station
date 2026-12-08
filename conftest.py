@@ -194,9 +194,26 @@ except ImportError, AttributeError:
         "music_assistant.helpers.aiohttp_client",
         {"create_clientsession": _create_clientsession},
     )
+    def _get_primary_ip_address_from_zeroconf(
+        discovery_info: Any,
+        prefer_ipv6: bool = False,
+    ) -> str | None:
+        from zeroconf import IPVersion  # noqa: PLC0415
+
+        order = (IPVersion.V6Only, IPVersion.V4Only) if prefer_ipv6 else (IPVersion.V4Only, IPVersion.V6Only)
+        for version in order:
+            for addr in discovery_info.ip_addresses_by_version(version):
+                if not (addr.is_loopback or addr.is_link_local or addr.is_unspecified):
+                    return str(addr)
+        return None
+
     _ensure_stub(
         "music_assistant.helpers.config_entries",
         {"PLAYBACK_TARGET_TYPES": {PlayerType.PLAYER, PlayerType.STEREO_PAIR, PlayerType.GROUP}},
+    )
+    _ensure_stub(
+        "music_assistant.helpers.util",
+        {"get_primary_ip_address_from_zeroconf": _get_primary_ip_address_from_zeroconf},
     )
 
 try:
