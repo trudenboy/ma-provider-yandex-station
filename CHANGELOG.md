@@ -995,3 +995,4 @@ Aligned the auth surface with `ma-provider-yandex-music`: Device Flow is now the
 - Protobuf utility for `externalCommandBypass` encoding
 - Reverse-synced upstream PR #6904 (WIP)
 - Reverse-synced upstream PR #8980 (WIP)
+- Reverse-synced upstream PR #6434 (WIP)
