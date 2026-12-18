@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0] - 2026-12-18
+
+### Added
+
+- Added a monochrome icon variant for the provider.
+
 ## [1.8.1] - 2026-12-08
 
 ### Changed
@@ -995,4 +1001,3 @@ Aligned the auth surface with `ma-provider-yandex-music`: Device Flow is now the
 - Protobuf utility for `externalCommandBypass` encoding
 - Reverse-synced upstream PR #6904 (WIP)
 - Reverse-synced upstream PR #8980 (WIP)
-- Reverse-synced upstream PR #6434 (WIP)
