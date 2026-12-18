@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Music Assistant (MA) Player Provider for Yandex Station smart speakers, requiring MA 2.10.0 or newer. Glagol WebSocket controls playback; the Station fetches audio from MA over HTTP. Adapted from AlexxIT/YandexStation.
+Music Assistant (MA) Player Provider for Yandex Station smart speakers, requiring MA 2.11.0 or newer (development-branch changes may require an MA dev build). Glagol WebSocket controls playback; the Station fetches audio from MA over HTTP. Adapted from AlexxIT/YandexStation.
 
 ## Architecture
 
