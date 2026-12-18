@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.2] - 2026-12-18
+
+### Fixed
+
+- Yandex sign-in and token refresh now accept regional Yandex domains such as `yandex.uz`, `yandex.kz` and `yandex.by` (updated `ya-passport-auth` to 2.3.0).
+
 ## [1.9.1] - 2026-12-18
 
 ### Fixed
