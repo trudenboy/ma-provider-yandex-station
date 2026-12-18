@@ -1043,8 +1043,9 @@ class YandexStationPlayer(PlayerProtocol):
         # updates, so we'd never see the next track Alice queued.  Keeping it
         # (muted but) playing means Glagol keeps ticking with each new track
         # ID, which we forward to the target → continuous handoff for the
-        # whole Alice session.  Saved volume is captured ONCE at session start
-        # and restored only when the session was muted and actually ends.
+        # whole Alice session.  Saved volume is captured once before the first
+        # mute of a session and restored only when the session was muted and
+        # actually ends.
         is_session_start = not self._intercept_active
         if is_session_start:
             self._saved_station_volume = (
@@ -1056,6 +1057,8 @@ class YandexStationPlayer(PlayerProtocol):
             # re-mute after an alice-active unmute brought the Station
             # back to its saved volume.
             if self._intercept_mute_station and not self._station_muted_by_intercept:
+                if self._saved_station_volume is None:
+                    self._saved_station_volume = getattr(self, "_attr_volume_level", None)
                 # YandexGlagol.send() returns {"error": ...} on transport
                 # failures (timeout / disconnected / etc.) instead of
                 # raising.  Without _raise_if_failed we'd start the target

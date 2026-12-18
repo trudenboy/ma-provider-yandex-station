@@ -1638,3 +1638,38 @@ async def test_intercept_without_mute_failed_handoff_sends_no_volume() -> None:
     player.glagol.send.assert_not_awaited()
     assert player._intercept_active is False
     assert player._saved_station_volume is None
+
+
+async def test_enabling_mute_mid_session_captures_volume_and_restores_it() -> None:
+    """Muting turned on mid-session captures the current volume before muting and restores it."""
+    player = _make_intercept_player(mute_station=False)
+    state_a, ps_a, _ = _state(track_id="trackA", volume=0.5)
+    await player._handle_intercept_tick(state_a, ps_a, True, _alice(player, state_a))
+    assert player._intercept_active is True
+    assert player._saved_station_volume is None
+    player.glagol.send.assert_not_awaited()
+
+    original_get = player._config.get_value.side_effect
+
+    def _with_mute_on(key: str, default: object = None) -> object:
+        if key == CONF_INTERCEPT_MUTE_STATION:
+            return True
+        return original_get(key, default)
+
+    player._config.get_value = MagicMock(side_effect=_with_mute_on)
+    player._attr_volume_level = 60
+    player._last_intercept_time -= 10
+    state_b, ps_b, _ = _state(track_id="trackB", volume=0.6)
+    await player._handle_intercept_tick(state_b, ps_b, True, _alice(player, state_b))
+
+    sent = [c.args[0] for c in player.glagol.send.await_args_list]
+    assert sent == [{"command": "setVolume", "volume": 0.0}]
+    assert player._saved_station_volume == 60
+    assert player._station_muted_by_intercept is True
+
+    await player._pause_target(clear_session=True, clear_debounce=True)
+
+    sent = [c.args[0] for c in player.glagol.send.await_args_list]
+    assert sent[-1] == {"command": "setVolume", "volume": 0.6}
+    assert player._saved_station_volume is None
+    assert player._station_muted_by_intercept is False

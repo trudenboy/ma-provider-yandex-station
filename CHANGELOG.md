@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.1] - 2026-12-18
+
+### Fixed
+
+- Turning "Mute the Station during intercept" on during an active intercept session no longer leaves the Station muted after the session ends.
+
 ## [1.9.0] - 2026-12-18
 
 ### Added
