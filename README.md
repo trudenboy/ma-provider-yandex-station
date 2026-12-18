@@ -24,6 +24,7 @@ Play music on Yandex Station smart speakers via the local Glagol WebSocket proto
 - 🎛️ **Full transport control** — play, pause, stop, seek, next/previous, volume
 - 📢 **TTS announcements** — Alice speaks notification text natively
 - ⚡ **Power control** — on/off via Yandex scenarios
+- 🎯 **Intercept** *(experimental)* — hand music a Station starts itself to another player, with an option to keep the Station audible
 - 🗣️ **Voice control** *(experimental)* — auto-resume after Alice voice queries
 
 ## Requirements
