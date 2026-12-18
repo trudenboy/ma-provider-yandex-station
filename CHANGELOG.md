@@ -6,6 +6,10 @@
 
 - Added a monochrome icon variant for the provider.
 
+### Changed
+
+- Prepared the player for Music Assistant's separate player and queue identifiers while keeping playback behavior unchanged.
+
 ## [1.8.1] - 2026-12-08
 
 ### Changed
