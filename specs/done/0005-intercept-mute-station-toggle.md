@@ -45,6 +45,7 @@ volume mirroring is enabled.
 - `test_intercept_without_mute_never_sends_volume_on_handoff_or_session_end` pins track changes and session end.
 - `test_intercept_without_mute_alice_does_not_remute_station` pins the Alice request/idle path.
 - `test_intercept_without_mute_mirrors_station_volume_including_zero` pins volume mirroring including zero.
+- `test_intercept_without_mute_respects_disabled_volume_mirror` pins that mirroring off leaves the target volume untouched.
 - `test_intercept_without_mute_failed_handoff_sends_no_volume` pins failure cleanup.
 - Existing intercept tests continue to cover the default-on mute, restore and Alice unmute/re-mute behavior.
 - Manual verification: enable intercept with mute off on a real Station and a target in another room, confirm both play across track changes and Alice requests.
