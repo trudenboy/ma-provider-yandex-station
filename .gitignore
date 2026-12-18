@@ -60,3 +60,9 @@ secrets.yaml
 .playwright-mcp/
 qr-svg-page.png
 qr-with-back.png
+
+# Local PR description and review drafts
+/docs/reviews/docs-pr-*.md
+/docs/reviews/pr-*-description-v*.md
+/docs/reviews/pr-*-copilot-replies.md
+/docs/reviews/upstream-pr-description-v*.md

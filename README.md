@@ -30,7 +30,7 @@ Play music on Yandex Station smart speakers via the local Glagol WebSocket proto
 
 - Yandex Station smart speaker (any model with Alice)
 - Yandex account
-- Music Assistant server (2.10.0+)
+- Music Assistant server (2.11.0+; development-branch changes may require the Music Assistant dev build)
 
 ## Setup
 
@@ -39,7 +39,7 @@ from this repository. It is included in every Music Assistant release since
 **2.10.0**, including the Home Assistant app (add-on) and the Docker image.
 Newer provider versions reach the beta channel first.
 
-1. Update Music Assistant to 2.10.0 or newer.
+1. Update Music Assistant to 2.11.0 or newer.
 2. Open **Settings → Providers**, click **Add provider** and choose **Yandex Station**.
 3. Pick the Yandex account: borrow it from a configured Yandex Music provider,
    or sign in with this provider's own credentials (see [Authentication](#authentication)).
@@ -48,7 +48,7 @@ Newer provider versions reach the beta channel first.
 
 > **По-русски.** Провайдер входит в состав Music Assistant начиная с версии
 > 2.10.0 (в том числе в приложении/дополнении для Home Assistant) — отдельно
-> ничего устанавливать не нужно. Обновите Music Assistant, затем откройте
+> ничего устанавливать не нужно. Обновите Music Assistant до 2.11.0 или новее, затем откройте
 > **Настройки → Провайдеры → Добавить провайдер → Yandex Station** и войдите
 > в аккаунт Яндекса одним из способов ниже. Колонки в той же локальной сети
 > появятся в **Настройки → Плееры** автоматически.

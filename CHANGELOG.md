@@ -9,6 +9,7 @@
 ### Changed
 
 - Prepared the player for Music Assistant's separate player and queue identifiers while keeping playback behavior unchanged.
+- Updated the documented minimum Music Assistant version to 2.11.0; development-branch changes may require an MA development build.
 
 ## [1.8.1] - 2026-12-08
 
