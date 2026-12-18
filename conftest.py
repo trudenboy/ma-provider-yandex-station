@@ -524,6 +524,11 @@ except (ImportError, AttributeError):
     def _mock_player_mass() -> Any:
         return types.SimpleNamespace()
 
+    def _use_queue_id_binding(queues: Any) -> None:
+        """Bind queue and player ids on a queue-controller stand-in."""
+        queues.queue_id_for = lambda player_id: player_id
+        queues.player_id_for = lambda queue_id: queue_id
+
     def _attach_mock(
         _provider: _MockProvider,
         protocol_id: str,
@@ -541,6 +546,7 @@ except (ImportError, AttributeError):
             "MockProvider": _MockProvider,
             "attach_mock": _attach_mock,
             "mock_player_mass": _mock_player_mass,
+            "use_queue_id_binding": _use_queue_id_binding,
         },
     )
 

@@ -29,17 +29,9 @@ from music_assistant.providers.yandex_station.player import (
     VOICE_RESUME_DELAY,
     YandexStationPlayer,
 )
-<<<<<<< provider
 from music_assistant.providers.yandex_station.protobuf import loads
 from music_assistant.providers.yandex_station.voice import VoiceRecovery, VoiceRecoveryPhase
-||||||| upstream-base
-from provider.protobuf import loads
-from provider.voice import VoiceRecovery, VoiceRecoveryPhase
-=======
-from provider.protobuf import loads
-from provider.voice import VoiceRecovery, VoiceRecoveryPhase
 from tests.common import use_queue_id_binding
->>>>>>> upstream-head
 
 if TYPE_CHECKING:
     from music_assistant.models.player import PlayerMedia

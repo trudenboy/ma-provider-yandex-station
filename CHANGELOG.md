@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0] - 2026-12-18
+
+### Changed
+
+- Prepared the player for Music Assistant's separate player and queue identifiers while keeping playback behavior unchanged.
+
 ## [1.8.1] - 2026-12-08
 
 ### Changed
