@@ -4,6 +4,7 @@
 
 ### Added
 
+- Added a per-player "Mute the Station during intercept" option (on by default); turning it off keeps the Station audible alongside the intercept target.
 - Added a monochrome icon variant for the provider.
 
 ### Changed
