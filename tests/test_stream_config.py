@@ -52,7 +52,13 @@ async def test_new_station_uses_wav_for_queue_and_live_sources() -> None:
 
 def test_a_station_requires_a_content_length() -> None:
     """The Station gets a content length on every stream."""
+<<<<<<< provider
     assert _make_player().requires_content_length is True
+||||||| upstream-base
+    assert PlaybackQuirk.REQUIRES_CONTENT_LENGTH in _make_player().playback_quirks
+=======
+    assert PlaybackQuirk.REQUIRES_CONTENT_LENGTH in _make_player().declared_playback_quirks
+>>>>>>> upstream-head
 
 
 @pytest.mark.parametrize(
